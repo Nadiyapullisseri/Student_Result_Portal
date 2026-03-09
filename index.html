@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- html2pdf for download functionality -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="background-animated"></div>
+    <div class="container">
+        <!-- Search Form -->
+        <div id="search-section" class="card fade-in">
+            <div class="card-header">
+                <h2>Student Result Portal</h2>
+                <p>Enter your details to check your examination results</p>
+            </div>
+            <form id="result-form">
+                <div class="input-group">
+                    <label for="regno">Registration Number</label>
+                    <input type="text" id="regno" placeholder="e.g. 123456" required>
+                </div>
+                <div class="input-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <button type="submit" id="check-btn" class="primary-btn">
+                    <span class="btn-text">Check Result</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </form>
+            <div id="error-message" class="error-msg hidden">Invalid details. Use Regno: 123456, DOB: 01-01-2000</div>
+        </div>
+
+        <!-- Result Card -->
+        <div id="result-section" class="card hidden">
+            <div id="printable-area">
+                <div class="result-header">
+                    <div class="university-details">
+                        <h2>Global Tech University</h2>
+                        <p>End Semester Examination Result - 2026</p>
+                    </div>
+                </div>
+                <div class="student-info">
+                    <div class="info-row">
+                        <span class="label">Name:</span> <span class="value" id="res-name">John Doe</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Reg. Number:</span> <span class="value" id="res-regno">123456</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Course:</span> <span class="value" id="res-course">B.Tech Computer Science</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">DOB:</span> <span class="value" id="res-dob">01-01-2000</span>
+                    </div>
+                </div>
+                
+                <table class="marks-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Internal</th>
+                            <th>External</th>
+                            <th>Total</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marks-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+                
+                <div class="result-summary">
+                    <div class="summary-item">
+                        <span>Total Marks:</span> <strong id="res-total">450/500</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>SGPA:</span> <strong id="res-sgpa">9.0</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Result:</span> <strong class="status-pass" id="res-status">PASS</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons no-print">
+                <button id="back-btn" class="secondary-btn">Search Again</button>
+                <button id="download-btn" class="primary-btn">Download PDF</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
